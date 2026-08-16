@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Images at the edge</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="masthead">
+      <div class="wrap">
+        <h1>Cloudinary sample AI image manipulation at the edge</h1>
+      </div>
+    </header>
+
+    <nav class="tabs wrap" role="tablist">
+      <button class="tab is-active" role="tab" data-tab="v1">
+        <span class="tab-num">1</span> Remove backgrounds
+      </button>
+      <button class="tab" role="tab" data-tab="v2">
+        <span class="tab-num">2</span> Compress without losing quality
+      </button>
+      <button class="tab" role="tab" data-tab="v3">
+        <span class="tab-num">3</span> Generate social images
+      </button>
+    </nav>
+
+    <main class="wrap">
+      <!-- ── Video 1 ─────────────────────────────────────────────────────── -->
+      <section class="panel is-active" id="v1">
+        <div class="intro">
+          <h2>Remove backgrounds automatically with AI</h2>
+          <p class="filelink">
+            The code:
+            <code>transformations/background-removal.js</code>
+          </p>
+        </div>
+
+        <div class="dropzone" id="dropzone">
+          <input type="file" id="file" accept="image/*" hidden />
+          <p class="dz-title">Drop a photo here</p>
+          <p class="dz-sub">or</p>
+          <button class="btn" id="browse">Choose a file</button>
+          <p class="dz-samples">
+            No photo handy? Try
+            <button class="linkbtn" data-sample="samples/shoe">a sneaker</button>,
+            <button class="linkbtn" data-sample="samples/ecommerce/leather-bag-gray">a leather bag</button> or
+            <button class="linkbtn" data-sample="samples/ecommerce/accessories-bag">a flat lay</button>.
+          </p>
+        </div>
+
+        <p class="status" id="status" hidden></p>
+        <div class="grid" id="grid"></div>
+      </section>
+
+      <!-- ── Video 2 ─────────────────────────────────────────────────────── -->
+      <section class="panel" id="v2">
+        <div class="intro">
+          <h2>Compress images without losing quality</h2>
+          <p class="filelink">
+            The code: <code>transformations/compression.js</code>
+          </p>
+        </div>
+
+        <div class="dropzone" id="dropzone2">
+          <input type="file" id="file2" accept="image/*" hidden />
+          <p class="dz-title">Drop a photo here</p>
+          <p class="dz-sub">or</p>
+          <button class="btn" id="browse2">Choose a file</button>
+          <p class="dz-samples">
+            No photo handy? Try
+            <button class="linkbtn" data-sample2="samples/food/spices">a market stall</button>,
+            <button class="linkbtn" data-sample2="samples/landscapes/nature-mountains">a mountain range</button> or
+            <button class="linkbtn" data-sample2="samples/imagecon-group">a group photo</button>.
+          </p>
+        </div>
+
+        <p class="status" id="status2" hidden></p>
+
+        <h3 class="blockhead">
+          The one-line swap
+          <span>Every size below is measured from a real request, not estimated.</span>
+        </h3>
+        <div class="grid" id="grid2"></div>
+
+        <h3 class="blockhead">
+          q_auto settings demo
+          <span>
+            Same image, same width, only the quality target changes.
+            Percentages are against <code>q_auto:best</code>.
+          </span>
+        </h3>
+        <div class="grid grid-4" id="ladder2"></div>
+      </section>
+
+      <!-- ── Video 3 ─────────────────────────────────────────────────────── -->
+      <section class="panel" id="v3">
+        <div class="intro">
+          <h2>Generate social and Open Graph images automatically</h2>
+          <p class="filelink">
+            The code: <code>transformations/social-images.js</code>
+          </p>
+        </div>
+
+        <div class="composer">
+          <label class="field">
+            Listing title
+            <input id="s-title" type="text" value="Vintage mid-century teak sideboard" />
+          </label>
+          <div class="field-row">
+            <label class="field">
+              Price
+              <input id="s-price" type="text" value="$65" />
+            </label>
+            <label class="field">
+              Label
+              <input id="s-eyebrow" type="text" value="GARAGE SALE" />
+            </label>
+          </div>
+          <div class="composer-actions">
+            <button class="btn" id="s-generate">Generate the set</button>
+            <span class="composer-hint">
+              Product photo:
+              <button class="linkbtn is-picked" data-product="samples/shoe">a sneaker</button>,
+              <button class="linkbtn" data-product="samples/ecommerce/leather-bag-gray">a leather bag</button>,
+              <button class="linkbtn" data-product="samples/chair">a chair</button>
+              or <button class="linkbtn" id="s-upload-trigger">upload your own</button>.
+              <input type="file" id="s-file" accept="image/*" hidden />
+            </span>
+          </div>
+        </div>
+
+        <p class="status" id="status3" hidden></p>
+
+        <h3 class="blockhead">
+          The whole set, from one template
+          <span>
+            The product is cut out by the AI from video 1 and the card is
+            delivered with the q_auto / f_auto from video 2. Adding a platform
+            means adding a row of numbers, not a new design.
+          </span>
+        </h3>
+        <div class="grid grid-tall" id="grid3"></div>
+      </section>
+    </main>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

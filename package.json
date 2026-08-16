@@ -1,0 +1,16 @@
+{
+  "name": "images-at-the-edge",
+  "author": {"name": "Kevin Blanco"},
+  "version": "1.0.0",
+  "description": "Cloudinary image transformations at the edge: demo for the Images at the Edge video series.",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js",
+    "dev": "node --watch --env-file-if-exists=.env server.js"
+  },
+  "type": "module",
+  "dependencies": {
+    "@cloudinary/url-gen": "^1.22.0",
+    "cloudinary": "^2.10.0"
+  },
+  "private": true
+}
