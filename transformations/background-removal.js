@@ -6,22 +6,6 @@ import { fit, fill } from "@cloudinary/url-gen/actions/resize";
 import { source } from "@cloudinary/url-gen/actions/underlay";
 import { image } from "@cloudinary/url-gen/qualifiers/source";
 
-/* ── 1 ─── One parameter ───────────────────────────────*/
-
-export function cutout(publicId) {
-  return cld
-    .image(publicId)
-    .effect(backgroundRemoval())
-    .format("png") // PNG carries the transparency
-    .toURL();
-}
-
-/* ── 2 ─── The same thing, for the whole catalog ──────────────────────────────
- * `eager` builds the cutout at upload time instead of on first view, so the
- * very first shopper gets a warm cache. `eager_async` means the upload call
- * returns immediately and the work happens in the background.
- *
- */
 
 export function uploadProductImage(file, publicId) {
   return cloudinary.uploader.upload(file, {
@@ -31,7 +15,16 @@ export function uploadProductImage(file, publicId) {
   });
 }
 
-/* ── 3 ─── Effects stack ──────────────────────────────────────────────────────
+/* ── 1 ─── One parameter ───────────────────────────────*/
+export function cutout(publicId) {
+  return cld
+    .image(publicId)
+    .effect(backgroundRemoval())
+    .format("png")
+    .toURL();
+}
+
+/* ──2 ─── Effects stack ──────────────────────────────────────────────────────
  * No background at all + a filter and a shadow, chained in the
  * order they should apply. The result is still a transparent PNG, so it drops
  * onto whatever your page already has behind it.
@@ -47,7 +40,7 @@ export function vintageCutout(publicId) {
     .toURL();
 }
 
-/* ── 4 ─── Cut out and composited, in one URL ─────────────────────────────────
+/* ── 3 ─── Cut out and composited, in one URL ─────────────────────────────────
  * An underlay is a layer that goes *behind* the image.
  *
  * `samples/canvas` ships with every Cloudinary account. 
@@ -72,7 +65,7 @@ export function onBackdrop(publicId) {
     .toURL();
 }
 
-/* ── 5 ─── a studio shot sample ──────────────────────────────────────────────────
+/* ── 4 ─── a studio shot sample ──────────────────────────────────────────────────
  * A cutout pasted on a background looks pasted on a background.
  *
  * Effects apply to the product, not to the backdrop — the backdrop is
@@ -91,6 +84,8 @@ export function studioShot(publicId) {
 
 
 
+
+/* ── UI Function  ───────────────────────────────────────────── */
 
 export function buildVariants(publicId) {
   return [

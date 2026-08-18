@@ -4,17 +4,17 @@ A deliberately small demo of what Cloudinary can do with image manipulation at t
 
 Three capabilities, one tab each:
 
-| # | Capability | Status |
-|---|---|---|
-| 1 | Remove backgrounds automatically with AI | ready |
-| 2 | Compress images without losing quality | ready |
-| 3 | Generate social / Open Graph images automatically | ready |
+| # | Capability 
+|---|---|
+| 1 | Remove backgrounds automatically with AI 
+| 2 | Compress images without losing quality 
+| 3 | Generate social / Open Graph images automatically
 
 ## Run it
 
 ```bash
 npm install
-cp .env.example .env   # then paste in your three Cloudinary values
+cp .env.example .env   # then paste in your Cloudinary credentials
 npm start
 ```
 
@@ -24,7 +24,9 @@ images if you do not have one handy.
 ## Where the interesting code is
 
 **[`transformations/background-removal.js`](transformations/background-removal.js)**
+
 **[`transformations/compression.js`](transformations/compression.js)**
+
 **[`transformations/social-images.js`](transformations/social-images.js)**
 
 The rest of the repo is scaffolding to look at the results:
