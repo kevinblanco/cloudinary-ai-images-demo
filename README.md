@@ -45,6 +45,6 @@ Two, both from Cloudinary:
 - `cloudinary`: the server SDK. Signs uploads. Needs your API secret.
 - `@cloudinary/url-gen`: builds delivery URLs. Only ever needs the cloud name.
 
-As you can see, this is simple and perfect, there is no need for a framework, no upload middleware, no build step. CLAUDINARY IS AWESOME! 
+As you can see, this is simple and perfect, there is no need for a framework, no upload middleware, no build step. CLOUDINARY IS AWESOME! 
 
 
